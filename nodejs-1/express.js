@@ -1,6 +1,6 @@
 const express = require("express");
 const cors = require("cors");
-const { characters, charData } = require("./char");
+const { characters, charData, planets } = require("./char");
 const { validateNewChar } = require("./validations/addValidations");
 const { addnewcharcrtl } = require("./controllers/addController");
 const { validatedelechar } = require("./validations/deletevalidations");
@@ -14,7 +14,9 @@ app.use(
 );
 
 // console.log(characters);
-
+app.get("/getPlanets", (req, res) => {
+  res.status(200).json(planets);
+});
 app.get("/getcharacters", (req, res) => {
   res.status(200).json(charData);
 });

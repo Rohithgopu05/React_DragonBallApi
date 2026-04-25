@@ -1,15 +1,14 @@
-import { getCharacter } from "../../api/DragonBallApi";
+import { useNavigate } from "react-router-dom";
+import { getCharacter } from "../../../api/DragonBallApi";
 import { EachCard } from "../EachCharacterComponent/EachCard";
 import "./Card.css";
 import { useEffect, useState } from "react";
-export const CardLayout = ({}) => {
+export const CardLayout = () => {
   const [characterDetails, setCharacterDetails] = useState(null);
-
   useEffect(() => {
     const FetchCharacters = async () => {
       try {
         const CharResponse = await getCharacter();
-        console.log("response", CharResponse);
         setCharacterDetails(CharResponse);
       } catch (error) {
         console.log(`Error at FetchCharacters: ${JSON.stringify(error)}`);
@@ -17,6 +16,7 @@ export const CardLayout = ({}) => {
     };
     FetchCharacters();
   }, []);
+
   return (
     <>
       <div className="imagelogo">
@@ -26,11 +26,11 @@ export const CardLayout = ({}) => {
           alt="imageslink"
         />
         <h1 id="titleapi">The Dragon Ball API</h1>
-        <div className="box">
+        <div className="box"  >
           {characterDetails &&
-            characterDetails.map((eachChar) => {
-              return <EachCard items={eachChar} />;
-            })}
+            characterDetails.map((eachChar) => (
+              <EachCard key={eachChar.id} item={eachChar} />
+            ))}
         </div>
       </div>
     </>

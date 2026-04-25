@@ -1,0 +1,13 @@
+.CharacterPage {
+  background-color: rgb(5, 5, 28);
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: antiquewhite;
+}
+.CharacterPage img {
+  height: 400px;
+  width: 300px;
+}
